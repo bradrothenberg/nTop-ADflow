@@ -66,8 +66,16 @@ Full reference table in `docs/VALIDATION.md`.
 
 ## Machines
 
-- **Solver host: `solver-host`** (64 cores, 125 GB RAM, RHEL 8.9). ADflow runs on Linux
-  only. Do not try to build it on Windows.
+- **Solver host: `solver-host`** (the reference machine is 64 cores, 125 GB RAM, RHEL 8.9).
+  `solver-host` is an ssh alias, not a hostname. Define it once in `~/.ssh/config`; every
+  command in this repo then runs verbatim. ADflow runs on Linux only. Do not try to build
+  it on Windows.
+
+  ```
+  Host solver-host
+      HostName <your-solver-host>
+      User <your-user>
+  ```
 - **Windows workstation**: nTop export, geometry measurement, surface generation,
   post-processing. `ntopcl.exe` here is 5.53.2; the Linux host has 5.37.3, and `.ntop`
   files are not backward-openable, so a notebook saved recently must be exported on
